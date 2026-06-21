@@ -54,7 +54,7 @@ function makeApiCall(methodName,api_url,body=null,successCb,errorCb){
                 successCb()
             }
         }else{
-            errorCb(xhr.response)
+            errorCb('Something went wrong','error')
         }
         spinner.classList.add('d-none')
     }
@@ -101,7 +101,7 @@ function onSubmitPost(ele){
     let new_post={
         title:titleControl.value,
         body:bodyControl.value,
-        userID:userIdControl.value
+        userId:userIdControl.value
     }
 
     makeApiCall('POST',POST_URL,new_post,createNewPost,snackBar)
@@ -164,7 +164,7 @@ function onUpdate(){
     let Update_Post={
         title:titleControl.value,
         body:bodyControl.value,
-        useId:userIdControl.value,
+        userId:userIdControl.value,
         id:Update_id
     }
 
